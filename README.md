@@ -6,6 +6,18 @@ Documentación técnica paso a paso para habilitar **3200 MT/s** en una laptop *
 
 ---
 
+## 🎯 ¿Por qué ocurría esto y para qué sirve el mod?
+
+### ¿Por qué una RAM de 3200 MT/s trabajaba a 2667 MT/s?
+Aunque tanto la memoria soldada de 4 GB como el módulo Kllisre de 8 GB están especificados para **3200 MT/s**, al combinarse el BIOS de ASUS negocia la velocidad usando la tabla **JEDEC** más conservadora que comparten ambos módulos. Muchos módulos económicos (como Kllisre) traen su perfil base JEDEC en **2667 MT/s** (o con timings distintos a los de la RAM soldada) y dependen de XMP o ajuste manual para llegar a 3200 MT/s. Como el BIOS de las laptops ASUS Vivobook oculta por completo los menús de XMP y perfiles de memoria, el equipo queda limitado automáticamente a **2667 MT/s**.
+
+### ¿Para qué se hizo esta modificación?
+* **Aprovechar el 100% del hardware instalado:** Recuperar los **~533 MT/s** de ancho de banda que estaban bloqueados por software, sin cambiar de módulo ni subir el voltaje (`1.20 V`).
+* **Mejorar el rendimiento gráfico (Intel Iris Xe):** Los gráficos integrados no tienen VRAM dedicada y dependen directamente de la velocidad de la RAM del sistema; pasar de 2667 a 3200 MT/s mejora la fluidez en tareas gráficas, edición y juegos ligeros.
+* **Mayor agilidad general:** Reduce tiempos de respuesta en multitarea y aplicaciones pesadas que consumen ancho de banda de memoria.
+
+---
+
 ## 💻 Hardware de referencia
 
 * **Equipo:** ASUS Vivobook X515EA (Intel Core 11.ª Gen / Intel Iris Xe Graphics)
